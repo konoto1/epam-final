@@ -1,82 +1,62 @@
-// Visit 
-// 1. https://www.saucedemo.com/
-// 2. Check empty username input field
-// 3. Check empty password input field
+const MainPage = require('./../po/pages/main.page');
+const LoginPage = require('./../po/pages/login.page');
+const mainPage = new MainPage();
+const loginPage = new LoginPage();
 
 describe("Login page", () => {
 
     beforeEach(async () => {
-        await browser.url("/");
+        await mainPage.open();
     })
 
     it("Login with empty credentials", async () => {
 
         //set desired value to username and password
-        await $('#user-name').setValue('aaa');
-        await $('#password').setValue('aaa');
+        await loginPage.setUsername('aaa');
+        await loginPage.setPassword('aaa');
 
-        await $('#user-name').clearValue();
-        await $('#password').clearValue();
 
         //clear values off username and password
-        await browser.execute(() => {
-            const user = document.querySelector('#user-name');
-            const pass = document.querySelector('#password');
+        await loginPage.clearFieldsWithEvent();
 
-            user.value = null;
-            pass.value = null;
+        //click logint Button
+        await loginPage.clickLogin();
 
-            const event = new Event('input', { bubbles: true });
-            user.dispatchEvent(event);
-            pass.dispatchEvent(event);
-        });
-
-
-        // click the login button
-        await $('#login-button').click();
-
-        const elem = await $('[data-test="error"]');
-        await expect(elem).toHaveText('Epic sadface: Username is required')
-
+        //check for expected error message
+        await expect(loginPage.errorMsg).toHaveText('Epic sadface: Username is required');
     });
 
     it("Login with empty password", async () => {
 
         //set desired value to username and password
-        await $('#user-name').setValue('aaa');
-        await $('#password').setValue('aaa');
+        await loginPage.setUsername('aaa');
+        await loginPage.setPassword('aaa');
 
-        await $('#password').clearValue();
-
-        //clear password values
+        // Clear only password
         await browser.execute(() => {
             const pass = document.querySelector('#password');
-
             pass.value = null;
-
-            const event = new Event('input', { bubbles: true });
-            pass.dispatchEvent(event);
+            pass.dispatchEvent(new Event('input', { bubbles: true }));
         });
 
+        //click logint Button
+        await loginPage.clickLogin();
 
-        // click the login button
-        await $('#login-button').click();
-
-        const elem = await $('[data-test="error"]');
-        await expect(elem).toHaveText('Epic sadface: Password is required');
-
+        //check for expected error message
+        await expect(loginPage.errorMsg)
+            .toHaveText('Epic sadface: Password is required');
     });
 
     it("Login with valid credentials and check for correct title", async () => {
 
-        //set valid value to username and password
-        await $('#user-name').setValue('standard_user');
-        await $('#password').setValue('secret_sauce');
+        //set valid username and password credentials
+        await loginPage.setUsername('standard_user');
+        await loginPage.setPassword('secret_sauce');
 
+        //click login button
+        await loginPage.clickLogin();
 
-        // click the login button
-        await $('#login-button').click();
-
+        //check for expected title
         await expect(browser).toHaveTitle('Swag Labs');
 
     });
