@@ -17,7 +17,8 @@ describe("Login page", () => {
 
 
         //clear values off username and password
-        await loginPage.clearFieldsWithEvent();
+        await loginPage.clearUsername();
+        await loginPage.clearPassword();
 
         //click logint Button
         await loginPage.clickLogin();
@@ -33,11 +34,7 @@ describe("Login page", () => {
         await loginPage.setPassword('aaa');
 
         // Clear only password
-        await browser.execute(() => {
-            const pass = document.querySelector('#password');
-            pass.value = null;
-            pass.dispatchEvent(new Event('input', { bubbles: true }));
-        });
+        await loginPage.clearPassword();
 
         //click logint Button
         await loginPage.clickLogin();

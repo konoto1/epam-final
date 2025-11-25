@@ -18,18 +18,32 @@ class LoginPage extends MainPage {
     }
 
     //clear username and password values
-    async clearFieldsWithEvent() {
-        await browser.execute(() => {
-            const user = document.querySelector('#user-name');
-            const pass = document.querySelector('#password');
+    async clearUsername() {
+        await this.username.click();
+        await browser.keys(['Control', 'a']);
+        await browser.keys('Backspace');
+        // await browser.execute(() => {
+        //     const user = document.querySelector('#user-name');
 
-            user.value = null;
-            pass.value = null;
+        //     user.value = null;
 
-            const event = new Event('input', { bubbles: true });
-            user.dispatchEvent(event);
-            pass.dispatchEvent(event);
-        });
+        //     const event = new Event('input', { bubbles: true });
+        //     user.dispatchEvent(event);
+        // });
+    }
+
+    async clearPassword() {
+        await this.password.click();
+        await browser.keys(['Control', 'a']);
+        await browser.keys('Backspace');
+        // await browser.execute(() => {
+        //     const pass = document.querySelector('#password');
+
+        //     pass.value = null;
+
+        //     const event = new Event('input', { bubbles: true });
+        //     pass.dispatchEvent(event);
+        // });
     }
 
     async clickLogin() {
